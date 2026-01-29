@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <link rel="stylesheet" href="Game.css">
+  <title>Master_cake</title>
+</head>
+<body>
+  <img src="img/mylogoo.png" id="mylogo">
+  <div class="centerr">
+    <div class="centerr">
+      <button class="levelbuttons" id="eazy">Easy</button>
+      <button class="levelbuttons" id="hard">Hard</button>
+    </div>
+  </div>
+  <div class="cake-container">
+    <img src="img/one.png" class="cake">
+    <img src="img/three.png" class="cake" >
+    <img src="img/five.png" class="cake">
+    <img src="img/six.png" class="cake">
+    <img src="img/four.png" class="cake">
+    <img src="img/two.png" class="cake">
+  </div>
+  <script>
+    document.getElementById("eazy").addEventListener("click",startEasy);
+    document.getElementById("hard").addEventListener("click",startHard);
+    function startEasy()
+    {
+      localStorage.setItem("level",12);
+      window.open("mygame.html","self");
+    }
+    function startHard()
+    {
+      localStorage.setItem("level",6);
+      window.open("mygame.html","self");
+    }
+  </script>
+</body>
+</html>

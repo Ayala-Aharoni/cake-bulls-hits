@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="he" >
+<head>
+  <meta charset="UTF-8">
+  <title>הוראות משחק בול פגיעה</title>
+  <link rel="stylesheet" href="Game.css">  
+  <img src="img/mylogoo.png" alt="" id="mylogo">
+
+
+
+  <div class="thebuttons">
+    <div id="buttonsdivim">
+      <button class="mybutton" id="firstbRule"><img  src="img/two.png" alt=""></button>
+      <p>HOME</p>
+    </div>
+  </div>
+
+  <div id="instructions" style="max-width: 600px; margin: auto; font-family: Arial, sans-serif; direction: rtl; text-align: right; padding: 20px; border: 2px solid #f2a154; border-radius: 10px; background: #fff8f0;">
+    <h2 style="color: #d35400;">הוראות משחק – מאסטר קיק</h2>
+    <p>ברוכים הבאים למשחק <strong>מאסטר קיק</strong>!<br>
+    המטרה: לנחש את רצף העוגות הסודי לפני שייגמרו לך הניסיונות.</p>
+  
+    <h3>איך משחקים?</h3>
+    <ol>
+      <li><strong>בחרי עוגה:</strong> לחצי על אחת מהעוגות שבתחתית המסך כדי לבחור אותה.</li>
+      <li><strong>שימי את העוגה בלוח:</strong> לחצי על אחד התאים בשורה הפעילה כדי להניח שם את העוגה שבחרת.</li>
+      <li><strong>הרכבי רצף של 4 עוגות:</strong> מלאי את כל 4 התאים בשורה עם העוגות שבחרת.</li>
+      <li><strong>בדקי את הניחוש:</strong> כשתשלים שורה, המשחק יראה כמה עוגות במיקום הנכון (עיגולים אדומים) וכמה נכונות במקום הלא נכון (עיגולים אפורים).</li>
+    
+
+      <li><strong>המשיכי לנחש:</strong> השתמשי ברמזים כדי לנחש שוב בשורה הבאה.</li>
+      <li><strong>זכייה וסיום:</strong> אם פיצחת את הרצף – כל הכבוד! אם נגמרו לך הניסיונות – אפשר להתחיל מחדש.</li>
+    </ol>
+  
+    <h3>כפתורים שימושיים</h3>
+    <ul>
+      <li><strong>דף הבית (HOME):</strong> חוזר לעמוד הראשי.</li>
+      <li><strong>הוראות (RULES):</strong> מציג את ההוראות.</li>
+      <li><strong>התחל מחדש (RESTART):</strong> מתחיל משחק חדש.</li>
+    </ul>
+  
+    <p style="text-align: center; font-size: 24px;">🍰🎉 בהצלחה ובתיאבון! 🎉🍰</p>
+  </div>
+  <script>
+    document.getElementById("firstbRule").addEventListener("click",goHome)
+    function goHome()
+ {
+  window.open("HomePage.html","self");
+  }
+
+
+  </script>
+  
+
+
+
+  

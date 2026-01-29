@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="he">
+<head>
+<meta charset="UTF-8">
+<title>Master_cake</title>
+<link rel="stylesheet" href="Game.css">
+</head>
+<body>
+  <img src="img/mylogoo.png" id="mylogo">
+  <!-- באן זה הכפתורים הראשים של בית..וכו -->
+  <div class="thebuttons">
+    <div id="buttonsdivim">
+      <button class="mybutton" id="firstb"><img  src="img/two.png" alt=""></button>
+      <p>HOME</p>
+    </div>
+    <div id="buttonsdivim">
+      <button class="mybutton" id="secondb"><img src="img/four.png" alt=""></button>
+      <p>RULES</p>
+    </div>
+    <div id="buttonsdivim">
+      <button class="mybutton" id="threedb"><img src="img/five.png" alt=""></button>
+      <p>RESTART</p>
+    </div>
+  </div>
+  <!-- כאן זה העיגולים לשיא ולטיימר -->
+  <div id="scoreWrapper">
+    <div class="scoreLabel" id="scoreLabel"> Min Tries:</div>
+    <div  class= "scorep" id="scorep"></div>
+    <div class="scoreLabel" id="timerlabal"> Timer:</div>
+    <div class="scorep" id="timer">-</div>
+  </div>
+ <!-- אלו העוגות שהוא יכול לבחור -->
+  <div id="colorPalette">
+    <img class="cakeOption" src="img/one.png" id="img/one.png" alt="עוגה 1">
+    <img class="cakeOption" src="img/two.png" id="img/two.png" alt="עוגה 2">
+    <img class="cakeOption" src="img/three.png" id="img/three.png" alt="עוגה 3">
+    <img class="cakeOption" src="img/four.png" id="img/four.png" alt="עוגה 4">
+    <img class="cakeOption" src="img/five.png" id="img/five.png" alt="עוגה 5">
+    <img class="cakeOption" src="img/six.png" id="img/six.png" alt="עוגה 5">
+  </div>
+
+ 
+ <div id="gameBoard"></div>  
+ <!-- זה הדיב המוסתר של הניצחון שאני מגלה אותו בעת נצחון או כשלון -->
+ <div id="popupWin" class="popup hidden">
+  <div class="popup-content">
+    <img src="img/7653313.png" id="winpicture" alt="ניצחון" class="popup-img">
+    <h2 id="contentwin">כל הכבוד! פיצחת את הסוד </h2>
+    <div class="popup-buttons">
+      <button onclick="restart()"> משחק חדש</button>
+      <button onclick="goHome()"> דף הבית</button>
+    </div>
+  </div>
+ </div>
+ <!-- מכאן קודדד המשחקקק -->
+  <script>
+  document.getElementById("firstb").addEventListener("click",goHome);
+  document.getElementById("secondb").addEventListener("click",showHelp);
+  document.getElementById("threedb").addEventListener("click",restart);
+  var seconds = 0;
+  function timer() 
+  {
+    seconds = seconds + 1;
+    document.getElementById("timer").textContent = seconds;
+  }
+  timerInterval=setInterval(timer,1000);
+  //  בכל טעינת עמוד אני צריכה להגריל רצף חדש!!
+    window.onload = function ()
+    {
+    generatesecret();
+    };
+    let level = localStorage.getItem("level"); 
+    let bestScore = localStorage.getItem("bestScore");
+    if (bestScore !== null) {
+      document.getElementById("scorep").innerText = bestScore;
+  }    else {
+       document.getElementById("scorep").innerText =  " - " ;
+  }
+  let currentImage = "";
+  let rowindex = 0;
+  let numguess = 0;
+
+    //פה אני יוצרת את הלוח בצורה דינאמית///
+    const board = document.getElementById("gameBoard");
+    for (let i = 0; i < level; i++) 
+    {
+      const row = document.createElement("div");
+      row.className = "guessRow";
+      const slots = document.createElement("div");
+      slots.className = "guessSlots";
+      for (let j = 0; j < 4; j++) {
+        const circleguess = document.createElement("div");
+        circleguess.className = "circleguess";
+        circleguess.dataset.row = i;
+        circleguess.addEventListener("click", guess);
+        slots.appendChild(circleguess);
+      }
+      const feedback = document.createElement("div");
+      feedback.className = "feedback";
+      for (let k = 0; k < 4; k++) {
+        const dot = document.createElement("div");
+        dot.className = "feedbackDot";
+        feedback.appendChild(dot);
+      }
+      row.appendChild(slots);
+      row.appendChild(feedback);
+      board.appendChild(row);
+    }
+  //  מערך של תמונות זה שמותת ולא ניתוב!!!
+  const imagesarr = ["img/one.png" ,"img/two.png" , "img/three.png" , "img/four.png" , "img/five.png","img/six.png" ];
+  imagesarrcopy = ["img/one.png" ,"img/two.png" , "img/three.png" , "img/four.png" , "img/five.png","img/six.png" ];
+  let secretarr = [];
+  function generatesecret()
+  {
+   secretarr.length = 0;
+   for (let i = 0; i < 4; i++) 
+   {
+    const rand = Math.floor(Math.random() * imagesarrcopy.length);
+    // כאן אני מגרילה שם של תמונה כך שתהתמונה לא תחזור על עצמה!
+    secretarr.push(...imagesarrcopy.splice(rand,1));
+   }
+  }
+  console.log("התמונות הסודיים שהוגרלו הם:", secretarr); 
+ //  כאן אני בוחרת תמונה-עוגהה
+ document.querySelectorAll(".cakeOption").forEach(img => {
+      img.addEventListener("click",chooseImage) 
+
+    })
+ //זה הפונקציה שהוא לוחץץץ עדין לא מנחש רק לוחץ! על תמונה מה קורה
+ let currentImag ; 
+ function chooseImage(event) {
+ // שומרים את נתיב התמונה מהתכונה src של האלמנט
+ currentImage = event.target.src;
+ currentImageId = event.target.id; 
+ // מסירים את סלקטדאימג מכולםם
+ document.querySelectorAll(".cakeOption").forEach(img => {
+    img.classList.remove("selected-image");
+ });
+ //ומוסיפים לתמונה שנבחרה מה שעושה לי בעצם מסגרת!
+ event.target.classList.add("selected-image");
+ }
+ ;
+
+ function guess(event) {
+    const circleguess = event.target;
+    const circleguessRow = parseInt(circleguess.dataset.row);
+    // אם זה לא התור הנוכחי – לא לעשות כלום
+    if (circleguessRow  !== rowindex) return;
+    // אל תעשה כלום! התא כבר מכיל תמונה ב
+    if (circleguess.querySelector('img')) return;
+    //אםם באמת נבחרה תמונה:
+    if (currentImage) {
+        const img = document.createElement('img');
+        img.src = currentImage;
+        img.id = currentImageId; 
+        img.classList.add('cell-image'); // נוסיף מחלקה לעיצוב התמונה בתוך התא
+        circleguess.appendChild(img);
+    }
+    // מביאים את השורה הנוכחית לפי המיקום שלה במערך
+    const rows = document.getElementsByClassName('guessRow');
+    const rowCells = rows[rowindex].getElementsByClassName('circleguess');
+
+    // אוספים רק את שמות או נתיבי זה אותו דבר  התמונות שנבחרו
+    let filledImages = []; // שינוי שם המערך כדי שיהיה ברור שמדובר ב-ID
+    for (let i = 0; i < rowCells.length; i++) {
+        let imgElement = rowCells[i].querySelector('img');
+        // מכניסה למערך הניחושש
+        if (imgElement) {
+            filledImages.push(imgElement.id);
+        }
+    }
+    // אם 4 תאים כבר מלאים – שולחים לבדיקה
+    if (filledImages.length === 4) {
+        checkGuess(filledImages, rowindex); // יש לוודא שפונקציית checkGuess מטפלת בנתיבי תמונות
+        rowindex++; // עוברים לשורה הבאה
+    }
+}
+ //זאת פונקצית הבדיקהה!
+ function checkGuess(guessArr,row) 
+ {
+   numguess++;
+   console.log("בדיקה אם נגמרו הניחושים:", rowindex, level);
+   console.log("ניחוש שנשלח לבדיקה:", guessArr);
+   let exactMatches = 0; // ממש נכון
+   let colorMatches = 0; // נכון-לא במקום!
+   secretUsed = [false, false, false, false];
+   guessUsed =  [false, false, false, false];
+  //כאן קודם בודקת את הבול פגיעה
+  for (let i = 0; i < 4; i++) 
+  {
+    if (guessArr[i] === secretarr[i])
+     {
+      exactMatches++;
+      secretUsed[i] = true;
+      guessUsed[i] = true;
+    }
+  }
+  // נשאר לי לבדוק את מה שהוא נכון אבל לא בול 
+   for (let i = 0; i < 4; i++) {
+    if (guessUsed[i]) continue; // דילוג על מה שכבר נמצא כבול פגיעה
+    for (let j = 0; j < 4; j++) {
+      if (!secretUsed[j] && guessArr[i] === secretarr[j]) {
+        colorMatches++;
+        secretUsed[j] = true;
+        guessUsed[i] = true;
+        break;
+      }
+    }
+   }
+  // צובעים את העיגולים לפי התוצאה
+  allRows = document.querySelectorAll(".guessRow");
+  feedbackDots = allRows[row].querySelectorAll(".feedbackDot");
+
+  // בול פגיעה — אדום
+  for (let i = 0; i < exactMatches; i++) {
+    feedbackDots[i].style.backgroundColor = "red";
+  }
+  for (let i = exactMatches; i < exactMatches + colorMatches; i++) {
+    feedbackDots[i].style.backgroundColor = "gray";
+  }
+  if(exactMatches===4)
+  {
+   clearInterval(timerInterval);
+   bestScore = localStorage.getItem("bestScore");
+  if (!bestScore || numguess < bestScore) {
+    localStorage.setItem("bestScore",numguess);
+    console.log("שיא חדש! נשמר:", numguess);
+  } else {
+    console.log("השיא נשאר:", bestScore);
+  }
+  document.getElementById("scorep").innerText=bestScore;
+  document.getElementById('popupWin').classList.remove('hidden');
+  }
+  else
+  {
+    if(row+1===parseInt(level))
+    {
+    clearInterval(timerInterval);
+     document.getElementById("contentwin").innerText= "GAME OVER";
+     document.getElementById("winpicture").src="img/3917211.png";
+     document.getElementById('popupWin').classList.remove('hidden');
+     }
+
+  }
+  // אם עברו לו כל הנסיונות 
+ 
+}
+function showHelp() {
+  window.open("Rules.html","self");
+}
+function goHome()
+ {
+  window.open("HomePage.html","self");
+}
+function restart() {
+  seconds = 0;       // מאפס שניות
+  document.getElementById("timer").textContent = seconds;
+  timerInterval=setInterval(timer,1000);    // מפעיל מחדש
+  document.getElementById('popupWin').classList.add('hidden');
+  // איפוס משתנים
+  seconds = 0;       // מאפס שניות
+  document.getElementById("timer").textContent = seconds;
+  imagesarrcopy = ["img/one.png" ,"img/two.png" , "img/three.png" , "img/four.png" , "img/five.png","img/six.png" ];
+  rowindex = 0;
+  numguess = 0;
+  // מגריל קוד חדש  
+  generatesecret();
+  // ניקוי כל התאים והתשובות
+  const rows = document.querySelectorAll(".guessRow");
+  rows.forEach(row => {
+    const cells = row.querySelectorAll(".circleguess");
+    const feedbackDots = row.querySelectorAll(".feedbackDot");
+    // הסרת תמונות מהתאים
+    cells.forEach(cell => {
+      cell.innerHTML = "";
+    });
+    // איפוס צבע של נקודות המשוב
+    feedbackDots.forEach(dot => {
+      dot.style.backgroundColor = "#eee";
+    });
+  });
+  // איפוס בחירת תמונה
+  currentImage = "";
+  document.querySelectorAll(".cakeOption").forEach(img => {
+    img.classList.remove("selected-image");
+  });
+  let bestScore = localStorage.getItem("bestScore");
+    if (bestScore !== null) {
+      document.getElementById("scorep").innerText = bestScore;
+  }    else {
+       document.getElementById("scorep").innerText =  " - " ;
+  }
+ }
+  </script>
+</body>
+</html>

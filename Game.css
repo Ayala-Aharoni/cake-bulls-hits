@@ -1,0 +1,353 @@
+body {
+  background-color: #fdd6c4;
+  font-family: sans-serif;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  /* זה עשיתי כדי שלא יהיה לי במסך גלילה */
+  height: 100vh;
+  overflow: hidden;
+}
+#mylogo
+{
+ fill: #fdd6c4;
+  position: absolute;
+  top: 20px;
+  right: 20px;
+  left: auto;
+  height: 190px;
+  width: auto;
+  z-index: 1000;
+}
+#colorPalette {
+  display: flex;
+  margin-top: 50px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+.cakeOption {
+  width: 100px;
+  height: 100px;
+  object-fit: contain;
+  cursor: pointer;
+  border: 3px solid transparent;
+  transition: transform 0.2s, border 0.2s;
+  border-radius: 12px;
+  background-color: transparent;
+}
+.cakeOption:hover {
+  transform: scale(1.05);
+}
+.cakeOption.selected-image {
+  border: 3px solid #333;
+}
+#gameBoard {
+  margin-top: 40px;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  width: fit-content;
+  background-color: #fceede;
+  border-radius: 20px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+  max-height: 70vh; 
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+.guessRow {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #fff5e9;
+  padding: 10px 10px;
+  border-radius: 16px;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+}
+.guessSlots {
+  display: flex;
+  gap: 10px; 
+}
+.circleguess {
+  width: 80px;
+  height: 80px;
+  background-color: transparent;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+  border-radius: 16px;
+  border: none;
+}
+.cellImage {
+  width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+.cell-image
+{ width: 75px;
+  height: 75px;
+  object-fit: contain;
+}
+.feedback {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 5px;
+  margin-right: 10px;
+}
+.feedbackDot {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: #eee;
+  border: 1px solid #aaa;
+}
+.thebuttons {
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start; 
+}
+.thebuttons {
+  display: flex;
+  flex-direction: column; 
+  align-items: flex-start; 
+  gap: 20px; 
+  position: absolute; 
+  left: 20px;
+  top: 25%; 
+  transform: translateY(-50%);
+  z-index: 1000;
+}
+.mybutton {
+  width: 80px;
+  height: 80px;
+  border-radius: 50%;
+  border: none;
+  backdrop-filter: blur(10px);
+  background-color: #fceede;
+  display: flex;
+  flex-direction: row-reverse; 
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  color: #333;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.mybutton:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.3);
+}
+.mybutton img {
+  max-width: 95%; 
+  max-height: 95%; 
+  object-fit: contain; 
+  border-radius: 50%;
+}
+#buttonsdivim{
+  display: flex;
+}
+#buttonsdivim p{
+  margin-left: 10px;
+ margin-top: 30px;
+ font-size: 28px;
+}
+/* מבאן זה עיוצב של הדיבים של העיגולים של הטיימר והשיא */
+#scoreWrapper {
+  position: absolute;
+  top: 220px; 
+  right: 55px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  z-index: 1000;
+}
+.scoreLabel {
+  margin: 10px;
+  font-size: 18px;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #333;
+}
+.scorep {
+  background-color: #fff5e9;
+  color: #333;
+  border-radius: 50%;
+  width: 90px;
+  height: 90px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: bold;
+  font-size: 24px;
+  box-shadow: 0 0 10px rgba(0,0,0,0.1);
+}
+
+/* מכאן זה העיצוב של הדיב שקופץץ */
+.popup {
+  position: fixed;
+  top: 0;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 9999;
+}
+
+.popup-content {
+  background-color: #fff8f0;
+  border-radius: 20px;
+  padding: 30px;
+  text-align: center;
+  box-shadow: 0 0 15px rgba(0, 0, 0, 0.2);
+  max-width: 400px;
+}
+
+.popup-img {
+  width: 100px;
+  margin-bottom: 20px;
+}
+
+.popup-buttons button {
+  font-size: 18px;
+  margin: 10px;
+  padding: 10px 20px;
+  border: none;
+  background-color: #ffb347;
+  color: #fff;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.popup-buttons button:hover {
+  background-color: #ff9933;
+}
+/* זה שזה בעצםם יההי נסתר */
+.hidden {
+  display: none;
+}
+
+/*מכאן זה עיצוב של עמוד הבית*/
+.cake-container {
+  display: flex;
+  justify-content: space-around; 
+  align-items: flex-end;
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  padding: 10px 0;
+}
+.cake {
+  width: 16%;   max-width: 105px;  
+  height: auto;
+}
+.centerr {
+  height: 100vh;
+  display: flex;
+  justify-content: center; 
+  align-items: center;    
+  gap: 40px; 
+}
+.levelbuttons {
+  width: 150px;
+  height: 150px;
+  border-radius: 50%;
+  border: none;
+  backdrop-filter: blur(10px);
+  background: rgba(255, 255, 255, 0.2);
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+  color: #333;
+  margin: 10px;
+  font-size: 20px;
+  font-weight: bold;
+  cursor: pointer;
+}
+.levelbuttons:hover {
+  transform: scale(1.1);
+  background: rgba(255, 255, 255, 0.3);
+}
+
+
+@media screen and (max-width: 980px)
+ {
+  #mylogo {
+    height: 100px;
+    top: 10px;
+    right: 10px;
+  }
+  .thebuttons {
+    flex-direction: row;
+    position: static;
+    justify-content: center;
+    gap: 15%;
+    margin-top: 10%;
+  }
+  #buttonsdivim {
+    flex-direction: column;
+    align-items: center;
+  }
+  #buttonsdivim p {
+    margin: 5px 0 0 0;
+    font-size: 18px;
+    text-align: center;
+  }
+  .mybutton {
+    width: 60px;
+    height: 60px;
+  }
+  #gameBoard {
+    width: 320px;       
+    min-width: 400px;  
+    max-width: 320px;   
+    padding: 10px;
+    margin-top: 20px;
+    max-height: 50vh;
+  }
+  .circleguess {
+    width: 60px;
+    height: 60px;
+  }
+  .cell-image {
+    width: 55px;
+    height: 55px;
+  }
+  .cakeOption {
+    width: 70px;
+    height: 70px;
+  }
+  #scoreWrapper {
+    position: static;
+    margin-top: 20px;
+    flex-direction: row;
+    gap: 20px;
+    justify-content: center;
+  }
+  .scorep {
+    width: 60px;
+    height: 60px;
+    font-size: 18px;
+  }
+
+  .scoreLabel {
+    font-size: 14px;
+  }
+  .popup-content {
+    width: 90vw;
+    padding: 20px;
+  }
+}
+
+
+
+
+
+  
+
+
+
+
